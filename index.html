@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What's Your Wedding Feast Personality?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #FFFFFF 0%, #e3d3c5 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 550px;
+            width: 100%;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(37, 55, 71, 0.15);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #A36D3E 0%, #8B5A32 100%);
+            padding: 40px 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 12px;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .header p {
+            font-size: 15px;
+            opacity: 0.95;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        .content {
+            padding: 45px 35px;
+        }
+
+        .start-screen, .question-screen, .result-screen {
+            display: none;
+        }
+
+        .start-screen.active, .question-screen.active, .result-screen.active {
+            display: block;
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .start-btn, .option-btn, .restart-btn, .copy-btn, .cta-btn {
+            width: 100%;
+            padding: 20px;
+            margin: 12px 0;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Georgia', serif;
+        }
+
+        .start-btn {
+            background: #A36D3E;
+            color: white;
+            font-size: 19px;
+            margin-top: 25px;
+            font-weight: 500;
+        }
+
+        .start-btn:hover {
+            background: #8B5A32;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(163, 109, 62, 0.35);
+        }
+
+        .option-btn {
+            background: #fdfcfb;
+            color: #253747;
+            border: 2px solid #e3d3c5;
+            text-align: left;
+            padding: 20px 20px 20px 25px;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .option-btn:hover {
+            background: #f0ede7;
+            border-color: #A36D3E;
+            transform: translateX(5px);
+        }
+
+        .question-text {
+            font-size: 23px;
+            margin-bottom: 35px;
+            color: #253747;
+            text-align: center;
+            line-height: 1.4;
+            font-weight: 500;
+        }
+
+        .progress {
+            height: 6px;
+            background: #e3d3c5;
+            border-radius: 10px;
+            margin-bottom: 35px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #A36D3E, #8B5A32);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .result-screen h2 {
+            font-size: 32px;
+            color: #A36D3E;
+            margin-bottom: 18px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .result-emoji {
+            text-align: center;
+            font-size: 70px;
+            margin: 25px 0;
+        }
+
+        .result-description {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #253747;
+            margin-bottom: 25px;
+            text-align: center;
+            font-style: italic;
+            padding: 0 15px;
+        }
+
+        .result-details {
+            background: linear-gradient(135deg, #fdfcfb 0%, #f8f6f3 100%);
+            padding: 30px;
+            border-radius: 14px;
+            margin: 30px 0;
+        }
+
+        .result-details h3 {
+            color: #A36D3E;
+            font-size: 19px;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .result-details p {
+            line-height: 1.8;
+            color: #253747;
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+
+        .result-traits {
+            display: grid;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .trait-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .trait-item strong {
+            color: #A36D3E;
+            font-size: 16px;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #f8f6f3 0%, #e3d3c5 100%);
+            padding: 30px;
+            border-radius: 14px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .cta-section p {
+            color: #253747;
+            line-height: 1.7;
+            margin-bottom: 18px;
+            font-size: 16px;
+        }
+
+        .cta-btn {
+            background: #A36D3E;
+            color: white;
+            margin-top: 15px;
+            font-size: 18px;
+            text-decoration: none;
+            display: inline-block;
+            padding: 18px 40px;
+        }
+
+        .cta-btn:hover {
+            background: #8B5A32;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(163, 109, 62, 0.35);
+        }
+
+        .restart-btn {
+            background: white;
+            color: #A36D3E;
+            border: 2px solid #A36D3E;
+            margin-top: 15px;
+        }
+
+        .restart-btn:hover {
+            background: #A36D3E;
+            color: white;
+        }
+
+        .copy-btn {
+            background: #253747;
+            color: white;
+            margin-top: 15px;
+        }
+
+        .copy-btn:hover {
+            background: #1a2833;
+        }
+
+        .intro-text {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #253747;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .copied-message {
+            display: none;
+            color: #5cb85c;
+            text-align: center;
+            margin-top: 15px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .copied-message.show {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>What's Your Wedding Feast Personality?</h1>
+            <p>Discover the catering style that reflects who you truly are as a couple</p>
+        </div>
+
+        <div class="content">
+            <div class="start-screen active">
+                <p class="intro-text">
+                    Your wedding menu isn't just about food. It's about the atmosphere you create, the values you honor, and the story you tell. Answer a few questions to discover your feast personality and the catering style that feels unmistakably you.
+                </p>
+                <button class="start-btn" onclick="startQuiz()">Discover Your Style ✨</button>
+            </div>
+
+            <div class="question-screen">
+                <div class="progress">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <div class="question-text" id="questionText"></div>
+                <div id="optionsContainer"></div>
+            </div>
+
+            <div class="result-screen">
+                <div class="result-emoji" id="resultEmoji"></div>
+                <h2 id="resultTitle"></h2>
+                <p class="result-description" id="resultQuote"></p>
+                <div class="result-details" id="resultDetails"></div>
+                
+                <div class="cta-section">
+                    <p>So... ready to bring this to life? Whether you're all about garden romance or modern minimalism, we're here to create a menu that's unmistakably you. Plant based, ridiculously elegant, and designed to make your guests say "wait, this is vegan?"</p>
+                    <a href="https://veceto.nz/contact-catering-food-experts" class="cta-btn" target="_blank">Let's Design Your Menu</a>
+                </div>
+
+                <button class="copy-btn" onclick="copyResult()">Share Your Result</button>
+                <div class="copied-message" id="copiedMessage">✓ Result copied to clipboard!</div>
+                
+                <button class="restart-btn" onclick="restartQuiz()">Take Quiz Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const quiz = {
+            questions: [
+                {
+                    question: "What's the focus of your wedding day?",
+                    options: [
+                        { text: "Our love story... deeply personal and romantic", score: { romantic: 3, minimalist: 1, party: 0, nature: 1 } },
+                        { text: "Our guests' experience... fun, joy, celebration", score: { romantic: 0, minimalist: 0, party: 3, nature: 1 } },
+                        { text: "Aesthetics and design... timeless elegance", score: { romantic: 1, minimalist: 3, party: 0, nature: 0 } },
+                        { text: "Meaning and atmosphere... authentic connection", score: { romantic: 2, minimalist: 1, party: 1, nature: 3 } }
+                    ]
+                },
+                {
+                    question: "How do you want the day to feel?",
+                    options: [
+                        { text: "Calm, tender, reflective... like a gentle gathering", score: { romantic: 3, minimalist: 2, party: 0, nature: 2 } },
+                        { text: "High-energy, joyful... like a festival", score: { romantic: 0, minimalist: 0, party: 3, nature: 0 } },
+                        { text: "Structured, polished... flowing like clockwork", score: { romantic: 1, minimalist: 3, party: 1, nature: 0 } },
+                        { text: "Organic, spontaneous... naturally unfolding", score: { romantic: 1, minimalist: 0, party: 1, nature: 3 } }
+                    ]
+                },
+                {
+                    question: "When it comes to expressing yourselves...",
+                    options: [
+                        { text: "We want to show who we are... unique and bold", score: { romantic: 2, minimalist: 1, party: 2, nature: 2 } },
+                        { text: "We prefer timeless tradition... classic and respectful", score: { romantic: 3, minimalist: 2, party: 0, nature: 1 } },
+                        { text: "We want a modern twist on heritage", score: { romantic: 1, minimalist: 3, party: 1, nature: 1 } },
+                        { text: "We want something completely authentic to us", score: { romantic: 2, minimalist: 1, party: 2, nature: 3 } }
+                    ]
+                },
+                {
+                    question: "Your ideal celebration setting is...",
+                    options: [
+                        { text: "Indoors, curated, styled... like an art piece", score: { romantic: 2, minimalist: 3, party: 1, nature: 0 } },
+                        { text: "Outdoors, natural, seasonal... an experience in nature", score: { romantic: 1, minimalist: 0, party: 1, nature: 3 } },
+                        { text: "A venue with beautiful architecture or history", score: { romantic: 3, minimalist: 2, party: 0, nature: 1 } },
+                        { text: "Anywhere with great energy and space to celebrate", score: { romantic: 0, minimalist: 0, party: 3, nature: 1 } }
+                    ]
+                },
+                {
+                    question: "What matters most about your wedding menu?",
+                    options: [
+                        { text: "It should feel made with love, beautifully plated", score: { romantic: 3, minimalist: 1, party: 0, nature: 1 } },
+                        { text: "It should be interactive, social, fun to share", score: { romantic: 0, minimalist: 0, party: 3, nature: 1 } },
+                        { text: "Quality over quantity... refined and intentional", score: { romantic: 1, minimalist: 3, party: 0, nature: 1 } },
+                        { text: "Fresh, local, seasonal... honest and sustainable", score: { romantic: 1, minimalist: 1, party: 0, nature: 3 } }
+                    ]
+                },
+                {
+                    question: "The atmosphere you want to create is...",
+                    options: [
+                        { text: "Soft, warm, emotional... guests feel the love", score: { romantic: 3, minimalist: 1, party: 0, nature: 2 } },
+                        { text: "Sleek, sophisticated, timeless... effortlessly chic", score: { romantic: 1, minimalist: 3, party: 0, nature: 0 } },
+                        { text: "Energetic, vibrant, buzzing... pure celebration", score: { romantic: 0, minimalist: 0, party: 3, nature: 0 } },
+                        { text: "Grounded, authentic, soulful... real and present", score: { romantic: 1, minimalist: 1, party: 0, nature: 3 } }
+                    ]
+                },
+                {
+                    question: "How do you want guests to remember your wedding?",
+                    options: [
+                        { text: "As dreamy and heartfelt... a true love story", score: { romantic: 3, minimalist: 0, party: 0, nature: 1 } },
+                        { text: "As the best party they've ever been to", score: { romantic: 0, minimalist: 0, party: 3, nature: 0 } },
+                        { text: "As elegant and timeless... still beautiful in 30 years", score: { romantic: 1, minimalist: 3, party: 0, nature: 1 } },
+                        { text: "As meaningful and authentic... a real gathering", score: { romantic: 2, minimalist: 1, party: 0, nature: 3 } }
+                    ]
+                },
+                {
+                    question: "Your ideal wedding colors and décor are...",
+                    options: [
+                        { text: "Soft pastels, florals, fairy lights, flowing fabrics", score: { romantic: 3, minimalist: 0, party: 1, nature: 1 } },
+                        { text: "Bold, dramatic, sparkly... high-impact glamour", score: { romantic: 0, minimalist: 1, party: 3, nature: 0 } },
+                        { text: "Neutral tones, clean lines, architectural simplicity", score: { romantic: 0, minimalist: 3, party: 0, nature: 1 } },
+                        { text: "Natural textures, greenery, wood, earthy tones", score: { romantic: 1, minimalist: 1, party: 0, nature: 3 } }
+                    ]
+                }
+            ],
+            results: {
+                romantic: {
+                    title: "The Romantic Dreamer",
+                    emoji: "✨",
+                    quote: "Your wedding is a love story, and every detail should feel like 'us.'",
+                    details: `<h3>Who You Are</h3>
+                    <p>You're the couple who believes in magic, in moments that take your breath away, in the power of a perfectly captured glance. Your celebration isn't just an event, it's the visual manifestation of your love story. You've spent countless evenings dreaming together about how this day will feel, saving inspiration on Pinterest, imagining the moment you first see each other.</p>
+                    
+                    <p>For you, a wedding is deeply personal and profoundly romantic. You want every guest to feel wrapped in the warmth of your love, to witness something truly special. You're drawn to soft candlelight, flowing fabrics that move with the breeze, flowers that seem to have been gathered from a secret garden. You want your wedding to feel like poetry, like a tender gathering where time slows down and every detail whispers your story.</p>
+                    
+                    <h3>Your Feast Personality</h3>
+                    <div class="result-traits">
+                        <div class="trait-item">
+                            <strong>Atmosphere:</strong> Soft, warm, emotional. Think fairy lights, flowing fabrics, flowers everywhere.
+                        </div>
+                        <div class="trait-item">
+                            <strong>Menu Style:</strong> Indulgent, beautifully plated, or intimate grazing tables. Food that feels made with love.
+                        </div>
+                        <div class="trait-item">
+                            <strong>Perfect Touch:</strong> Personal details like a cocktail named after your story, or a dessert from your first date.
+                        </div>
+                        <div class="trait-item">
+                            <strong>Guest Experience:</strong> Dreamy and heartfelt. Your wedding is remembered for its emotion and beauty.
+                        </div>
+                    </div>`
+                },
+                minimalist: {
+                    title: "The Modern Sophisticate",
+                    emoji: "🤍",
+                    quote: "You value sleek design, intentional details, and timeless elegance.",
+                    details: `<h3>Who You Are</h3>
+                    <p>You understand that true luxury doesn't shout, it whispers. You're the couple who appreciates negative space, who knows that removing one element can make everything else more powerful. You've spent time curating your lives together with the same thoughtfulness you're bringing to your wedding, surrounding yourselves with things that are beautiful, functional, and meaningful.</p>
+                    
+                    <p>For you, every choice is intentional. You'd rather have three absolutely perfect courses than five adequate ones. You appreciate craftsmanship, the skill it takes to make something look effortlessly simple. Your aesthetic is contemporary but not trendy, sophisticated without being stuffy. You want a celebration that feels refined, polished, and so elegantly composed that it will still look stunning in photographs thirty years from now. Quality over quantity, always.</p>
+                    
+                    <h3>Your Feast Personality</h3>
+                    <div class="result-traits">
+                        <div class="trait-item">
+                            <strong>Atmosphere:</strong> Clean lines, elegant simplicity, calm sophistication. Neutral palettes, architectural florals.
+                        </div>
+                        <div class="trait-item">
+                            <strong>Menu Style:</strong> Refined, seasonal ingredients presented as art. Nothing overcomplicated, just perfectly executed.
+                        </div>
+                        <div class="trait-item">
+                            <strong>Perfect Touch:</strong> Curated wine pairings, custom menu cards with minimalist typography.
+                        </div>
+                        <div class="trait-item">
+                            <strong>Guest Experience:</strong> Timeless and chic. A celebration they'll still admire decades from now.
+                        </div>
+                    </div>`
+                },
+                party: {
+                    title: "The Generous Host",
+                    emoji: "🎉",
+                    quote: "Your wedding is about energy, joy, and creating the best celebration ever.",
+                    details: `<h3>Who You Are</h3>
+                    <p>You're the couple who lights up every room you enter. You believe life is meant to be celebrated loudly, joyfully, and surrounded by the people you love. Your ideal evening isn't quiet and contemplative, it's full of laughter, dancing, incredible food, and moments where everyone is having so much fun they lose track of time. You're natural hosts who genuinely love bringing people together.</p>
+                    
+                    <p>For you, a wedding isn't just about the two of you, it's about creating an unforgettable experience for everyone who's there to celebrate with you. You want guests talking about your wedding for years, not because it was the most elegant or the most unique, but because it was the most fun they've ever had. You want abundant food, flowing drinks, surprise moments throughout the night, and a dance floor that's packed from the first song to the last. Generosity, warmth, and pure celebration are your love languages.</p>
+                    
+                    <h3>Your Feast Personality</h3>
+                    <div class="result-traits">
+                        <div class="trait-item">
+                            <strong>Atmosphere:</strong> High-energy, vibrant, buzzing. Bold colors, dramatic lighting, playful touches.
+                        </div>
+                        <div class="trait-item">
+                            <strong>Menu Style:</strong> Interactive stations, late-night snacks, fun cocktails. Food that's social and abundant.
+                        </div>
+                        <div class="trait-item">
+                            <strong>Perfect Touch:</strong> Surprise elements throughout the night, build-your-own food bars, plenty of variety.
+                        </div>
+                        <div class="trait-item">
+                            <strong>Guest Experience:</strong> The best party they've ever attended. Pure celebration and generous hospitality.
+                        </div>
+                    </div>`
+                },
+                nature: {
+                    title: "The Conscious Curator",
+                    emoji: "🌿",
+                    quote: "You celebrate with authenticity, connecting to nature and what's real.",
+                    details: `<h3>Who You Are</h3>
+                    <p>You're the couple who sees the bigger picture. You understand that every choice ripples outward, affecting not just your day but the world around you. You've probably spent time researching sustainable venues, asking questions about where your flowers come from, thinking deeply about how to create something beautiful that also honors your values. You're not performative about it, this is simply who you are.</p>
+                    
+                    <p>For you, authenticity matters more than perfection. You'd rather have something real and slightly imperfect than something polished but hollow. You're drawn to natural beauty, to celebrations that feel grounded and present. You want your wedding to take place somewhere you can actually breathe, surrounded by nature or in a space that feels honest and unpretentious. Your ideal celebration isn't about impressing anyone, it's about gathering the people you love in a meaningful way, breaking bread together, and honoring both your commitment to each other and your commitment to living thoughtfully.</p>
+                    
+                    <h3>Your Feast Personality</h3>
+                    <div class="result-traits">
+                        <div class="trait-item">
+                            <strong>Atmosphere:</strong> Natural, organic, earthy. Outdoor settings, wood textures, greenery, wildflowers.
+                        </div>
+                        <div class="trait-item">
+                            <strong>Menu Style:</strong> Farm-to-table, locally sourced, seasonal ingredients. Fresh, vibrant, honest food.
+                        </div>
+                        <div class="trait-item">
+                            <strong>Perfect Touch:</strong> Knowing where each ingredient came from, sustainable practices, minimal waste.
+                        </div>
+                        <div class="trait-item">
+                            <strong>Guest Experience:</strong> Real and soulful. A gathering that feels like celebrating under the stars with loved ones.
+                        </div>
+                    </div>`
+                }
+            }
+        };
+
+        let currentQuestion = 0;
+        let scores = { romantic: 0, minimalist: 0, party: 0, nature: 0 };
+
+        function startQuiz() {
+            document.querySelector('.start-screen').classList.remove('active');
+            document.querySelector('.question-screen').classList.add('active');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const q = quiz.questions[currentQuestion];
+            document.getElementById('questionText').textContent = q.question;
+            document.getElementById('progressBar').style.width = ((currentQuestion + 1) / quiz.questions.length * 100) + '%';
+            
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+            
+            q.options.forEach((option) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = option.text;
+                btn.onclick = () => selectAnswer(option.score);
+                container.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(score) {
+            Object.keys(score).forEach(key => {
+                scores[key] += score[key];
+            });
+
+            currentQuestion++;
+            
+            if (currentQuestion < quiz.questions.length) {
+                showQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            const resultType = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+            const result = quiz.results[resultType];
+
+            document.querySelector('.question-screen').classList.remove('active');
+            document.querySelector('.result-screen').classList.add('active');
+
+            document.getElementById('resultEmoji').textContent = result.emoji;
+            document.getElementById('resultTitle').textContent = result.title;
+            document.getElementById('resultQuote').textContent = result.quote;
+            document.getElementById('resultDetails').innerHTML = result.details;
+        }
+
+        function copyResult() {
+            const title = document.getElementById('resultTitle').textContent;
+            const quote = document.getElementById('resultQuote').textContent;
+            const text = `I just discovered my Wedding Feast Personality: ${title}!\n\n"${quote}"\n\nDiscover yours at veceto.nz/wedding-quiz`;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                const msg = document.getElementById('copiedMessage');
+                msg.classList.add('show');
+                setTimeout(() => msg.classList.remove('show'), 3000);
+            });
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            scores = { romantic: 0, minimalist: 0, party: 0, nature: 0 };
+            document.querySelector('.result-screen').classList.remove('active');
+            document.querySelector('.start-screen').classList.add('active');
+        }
+    </script>
+</body>
+</html>
